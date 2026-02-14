@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Будешь моей Валентинкой? 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, #ffb6c1 0%, #ff99aa 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 16px;
+        }
+
+        .card {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 32px 24px;
+            box-shadow: 0 25px 40px -10px rgba(201, 76, 104, 0.4),
+                        0 0 0 2px rgba(255, 255, 255, 0.5);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #b34167;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 0 #ffe2e9;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #d45c7a;
+            margin-bottom: 28px;
+        }
+
+        .gif-container {
+            border-radius: 32px;
+            overflow: hidden;
+            margin-bottom: 32px;
+            box-shadow: 0 12px 24px -8px rgba(179, 65, 103, 0.5);
+            background: #ffe2e9;
+            aspect-ratio: 1 / 1;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+            position: relative;
+            min-height: 70px;
+        }
+
+        .btn {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            padding: 14px 42px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 0 #9e3b56, 0 10px 20px rgba(0, 0, 0, 0.1);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-yes {
+            background: #ff4d7a;
+            color: white;
+            font-size: 1.8rem;
+            transform: scale(1);
+            z-index: 10;
+        }
+
+        .btn-yes:hover {
+            background: #ff3366;
+            transform: scale(1.02);
+            box-shadow: 0 6px 0 #9e3b56, 0 15px 25px rgba(255, 51, 102, 0.4);
+        }
+
+        .btn-no {
+            background: #4a4e6b;
+            color: white;
+            position: relative;
+            transition: left 0.15s ease, top 0.15s ease, background 0.2s;
+            z-index: 20;
+            touch-action: none; /* улучшение для мобильных */
+        }
+
+        .btn-no:hover {
+            background: #3f435c;
+        }
+
+        /* Текст вопроса, который меняется */
+        .no-text {
+            display: inline-block;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 500px) {
+            h1 { font-size: 1.8rem; }
+            .subtitle { font-size: 1rem; }
+            .btn { font-size: 1.2rem; padding: 12px 25px; }
+            .btn-yes { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>💝 Будешь моей Валентинкой? 💝</h1>
+        <div class="subtitle">Сердце уже бьется чаще...</div>
+
+        <div class="gif-container">
+            <!-- Убедитесь, что файл main.gif лежит рядом с index.html -->
+            <img src="main.gif" alt="Милые зверята с цветочком" onerror="this.onerror=null; this.src='https://media.tenor.com/2S7rVkR9i_AAAAAi/cute-love.gif';">
+        </div>
+
+        <div class="button-container" id="buttonContainer">
+            <!-- Кнопка ДА с увеличением -->
+            <button class="btn btn-yes" id="yesBtn" onclick="location.href='yes_page.html';">ДА!</button>
+            
+            <!-- Кнопка НЕТ (убегающая) -->
+            <button class="btn btn-no" id="noBtn" onclick="moveButtonAndChangeText(event)">
+                <span class="no-text" id="noText">Нет</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Массив фраз для кнопки "Нет"
+        const phrases = [
+            "Ты уверена??",
+            "Пожалуйста, пожалуйста.",
+            "Подумай хорошенько!",
+            "Ты точно не хочешь?",
+            "Может быть, все-таки да?"
+        ];
+        
+        let currentPhraseIndex = 0;
+        let yesButtonScale = 1; // начальный масштаб кнопки ДА
+        const yesButton = document.getElementById('yesBtn');
+        const noButton = document.getElementById('noBtn');
+        const noText = document.getElementById('noText');
+        const container = document.getElementById('buttonContainer');
+
+        // Функция для получения случайных координат в пределах контейнера
+        function getRandomPosition() {
+            // Получаем размеры контейнера и кнопки
+            const containerRect = container.getBoundingClientRect();
+            const noRect = noButton.getBoundingClientRect();
+            
+            // Ширина и высота кнопки
+            const btnWidth = noRect.width;
+            const btnHeight = noRect.height;
+            
+            // Максимальные координаты, чтобы кнопка не выходила за границы контейнера
+            const maxX = containerRect.width - btnWidth;
+            const maxY = containerRect.height - btnHeight;
+            
+            // Генерируем случайные координаты
+            // Убеждаемся, что они не отрицательные (если контейнер вдруг меньше кнопки)
+            const randomX = Math.max(0, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(0, Math.floor(Math.random() * maxY));
+            
+            return { x: randomX, y: randomY };
+        }
+
+        // Функция для перемещения кнопки и смены текста
+        function moveButtonAndChangeText(event) {
+            // Предотвращаем стандартное действие кнопки (переход по ссылке и т.д.)
+            event.preventDefault();
+            
+            // --- 1. Меняем текст на следующую фразу из списка по кругу ---
+            currentPhraseIndex = (currentPhraseIndex + 1) % phrases.length;
+            noText.textContent = phrases[currentPhraseIndex];
+            
+            // --- 2. Увеличиваем кнопку "ДА" на 20% от текущего размера ---
+            // Увеличиваем масштаб (min 1, max можно сделать большой, но ограничим для адекватности)
+            yesButtonScale += 0.2;
+            // Опционально: ограничим максимальный размер, чтобы не улетела за экран, например, в 3 раза
+            if (yesButtonScale > 3.5) yesButtonScale = 3.5; 
+            yesButton.style.transform = `scale(${yesButtonScale})`;
+            
+            // --- 3. Перемещаем кнопку "НЕТ" в случайное место внутри контейнера ---
+            const { x, y } = getRandomPosition();
+            
+            // Применяем позиционирование
+            noButton.style.position = 'absolute'; // Делаем позицию абсолютной внутри контейнера
+            noButton.style.left = x + 'px';
+            noButton.style.top = y + 'px';
+            
+            // Важно: контейнер должен быть position: relative, чтобы кнопка позиционировалась относительно него
+            // Добавляем стиль контейнеру, если его нет
+            container.style.position = 'relative';
+        }
+
+        // Небольшая хитрость: изначально кнопка НЕТ не имеет position: absolute,
+        // чтобы она была в потоке. При первом нажатии она станет absolute и 'прыгнет'.
+        // Чтобы изначальное положение было нормальным, при загрузке уберем absolute, если он есть.
+        window.addEventListener('load', function() {
+            noButton.style.position = '';
+            noButton.style.left = '';
+            noButton.style.top = '';
+        });
+
+        // Дополнительно: обработчик на случай, если кнопка "НЕТ" все же будет нажата (через клавиатуру или иначе)
+        noButton.addEventListener('click', function(event) {
+            moveButtonAndChangeText(event);
+        });
+
+        // Чтобы кнопка "НЕТ" не уезжала при ресайзе окна (опционально)
+        window.addEventListener('resize', function() {
+            // Если кнопка уже в абсолютной позиции, лучше сбросить её в безопасное место?
+            // Но оставим как есть, или можно сбросить позицию:
+            if (noButton.style.position === 'absolute') {
+                // Перемещаем в случайное место заново при изменении размера окна
+                const { x, y } = getRandomPosition();
+                noButton.style.left = x + 'px';
+                noButton.style.top = y + 'px';
+            }
+        });
+    </script>
+</body>
+</html>

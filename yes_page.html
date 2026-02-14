@@ -1,0 +1,237 @@
+box-shadow: 0 13px 0 #d46b8a, 0 10px 25px #ff99aa;
+            background: #ffa5bb;
+        }
+
+        .btn-back:active {
+            transform: translateY(3px);
+            box-shadow: 0 5px 0 #d46b8a;
+        }
+
+        /* Падающие сердечки (дополнительно) */
+        .heart-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 35px 20px;
+            }
+            h1 {
+                font-size: 2.7rem;
+            }
+            .message {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-rain"></div> <!-- Для декора, можно заполнить через JS, но необязательно -->
+    
+    <div class="container">
+        <div class="gif-container">
+            <!-- Праздничная гифка success.gif должна лежать в той же папке -->
+            <img src="success.gif" alt="Праздничная гифка" onerror="this.src='https://i.gifer.com/7G3.gif'; this.onerror=null;">
+        </div>
+
+        <h1>💞 УРА!!! 💞</h1>
+        
+        <div class="emoji-row">
+            🥰❤️🥰❤️🥰
+        </div>
+
+        <div class="message">
+            Ты сделала меня самым счастливым!
+        </div>
+
+        <div style="font-size: 2rem; margin: 30px 0 20px; color: #b94765;">
+            С Днём Святого Валентина!
+        </div>
+
+        <!-- Кнопка для возврата на главную (необязательно, но приятно) -->
+        <a href="index.html" class="btn-back">💌 Начать заново 💌</a>
+    </div>
+
+    <script>
+        // Маленький скрипт для создания падающих сердечек (просто для настроения)
+        (function() {
+            const container = document.querySelector('.heart-rain');
+            if (!container) return;
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('span');
+                heart.innerHTML = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🤍'][Math.floor(Math.random() * 7)];
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = '-10%';
+                heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+                heart.style.opacity = 0.4 + Math.random() * 0.4;
+                heart.style.animation = floatHearts ${5 + Math.random() * 10}s infinite linear;
+                heart.style.transform = rotate(${Math.random() * 30}deg);
+                heart.style.pointerEvents = 'none';
+                container.appendChild(heart);
+            }
+        })();
+    </script>
+    
+    <style>
+        .heart-rain span {
+            position: absolute;
+            animation: fall 8s infinite ease-in;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+        }
+    </style>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ура! Ты согласилась! 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Анимированные сердечки на фоне */
+        body::before, body::after {
+            content: '❤️';
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.2;
+            animation: floatHearts 8s infinite;
+        }
+        
+        body::before {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        body::after {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatHearts {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+            50% { transform: translateY(-30px) rotate(15deg); opacity: 0.4; }
+            100% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 240, 245, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 64px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 70px rgba(255, 105, 180, 0.4),
+                        0 0 0 3px rgba(255, 255, 255, 0.7) inset;
+            text-align: center;
+            border: 2px solid #ffe2eb;
+            z-index: 10;
+            position: relative;
+        }
+
+        .gif-container {
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto 30px;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(231, 84, 128, 0.5);
+            background: #ffffffaa;
+            padding: 15px;
+            transform: rotate(0deg);
+            transition: transform 0.4s ease;
+        }
+
+        .gif-container:hover {
+            transform: scale(1.02) rotate(1deg);
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 32px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #c1445c;
+            text-shadow: 4px 4px 0 #ffd9e2;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .message {
+            font-size: 1.9rem;
+            color: #a1344b;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px 30px;
+            border-radius: 80px;
+            display: inline-block;
+            margin: 25px 0 15px;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+            border: 2px dashed #ff99aa;
+        }
+
+        .emoji-row {
+            font-size: 3rem;
+            margin: 25px 0;
+            filter: drop-shadow(0 5px 10px #ffb6c1);
+        }
+
+        .btn-back {
+            display: inline-block;
+            font-family: 'Quicksand', sans-serif;
+            background: #ffb3c6;
+            color: #6b2e3e;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.5rem;
+            padding: 18px 40px;
+            border-radius: 60px;
+            margin-top: 30px;
+            border: 3px solid white;
+            box-shadow: 0 8px 0 #d46b8a;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-5px);
